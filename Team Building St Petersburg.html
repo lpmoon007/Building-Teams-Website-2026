@@ -336,15 +336,6 @@
       gtag('event','get_a_proposal_click',{link_url:href,page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)});
     }
   },true);
-  window.addEventListener('message',function(ev){
-    try{
-      var d=ev.data;
-      if(d&&d.type==='hsFormCallback'&&d.eventName==='onFormSubmitted'&&typeof gtag==='function'){
-        var lead=['52624310-215e-45ef-a78c-ea44a2c9063c','476fd4d4-fa92-48c3-9068-41ed3bdfa686','c4bf79e3-be0f-4cdb-ac08-d3f2a146f949','776ebb54-e945-4286-a6a1-0f8bfab121ca','1bd8342b-0a73-4abc-92ac-af0058b98429','9b655b1c-c5d7-4d04-b11e-2e603f2b0f9a'].indexOf(d.id)>-1;
-        gtag('event',lead?'generate_lead':'newsletter_signup',{page_path:location.pathname,form_id:(d.id||'')});
-      }
-    }catch(_){}
-  });
 })();
 </script>
 <div class="mcta" aria-label="Quick contact"><a class="mcta-call" href="tel:800-513-8759"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>Call</a><a class="mcta-prop" href="Contact.html">Get a proposal</a></div>
@@ -357,5 +348,48 @@
 <script>(function(){var f=0;function go(){if(f)return;f=1;try{window.__fbLoad&&window.__fbLoad()}catch(e){}try{window.__liLoad&&window.__liLoad()}catch(e){}}var evs=["pointerdown","keydown","touchstart","scroll","mousemove"];evs.forEach(function(ev){addEventListener(ev,go,{passive:true,once:true})});setTimeout(go,4000)})();</script>
 <!-- HubSpot tracking + chat -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/20276071.js"></script>
+<!-- GA4 conversions v2: HubSpot form submit (new + legacy forms), meeting booked, email click, exec-retreat handoff -->
+<script>
+(function(){
+  if(window.__btConv)return;window.__btConv=1;
+  var NEWSLETTER=['b9442248-1140-4f6b-bea0-2f6d9c19077d'];
+  var sent={};
+  function ev(n,p){if(typeof gtag==='function'){p=p||{};p.page_path=location.pathname;gtag('event',n,p);}}
+  function form(id){
+    id=id||'unknown';var now=Date.now();
+    if(sent[id]&&now-sent[id]<5000)return;sent[id]=now;
+    if(NEWSLETTER.indexOf(id)>-1){ev('newsletter_signup',{form_id:id});}
+    else{ev('generate_lead',{form_id:id,lead_type:'form'});}
+  }
+  // New HubSpot forms (hs-form-frame embeds)
+  window.addEventListener('hs-form-event:on-submission:success',function(e){
+    var id='';
+    try{var f=window.HubSpotFormsV4&&HubSpotFormsV4.getFormFromEvent(e);id=f&&f.getFormId?f.getFormId():'';}catch(_){}
+    if(!id&&e&&e.detail)id=e.detail.formId||e.detail.formGuid||'';
+    form(id);
+  });
+  window.addEventListener('message',function(m){
+    try{
+      var d=m.data;if(!d)return;
+      // Legacy HubSpot forms
+      if(d.type==='hsFormCallback'&&d.eventName==='onFormSubmitted'){form(d.id);return;}
+      // HubSpot meetings embed: booking completed
+      if(d.meetingBookSucceeded&&/hubspot\.com$/i.test((m.origin||'').replace(/^https?:\/\//,''))){
+        if(sent.meeting&&Date.now()-sent.meeting<5000)return;sent.meeting=Date.now();
+        ev('meeting_booked',{lead_type:'meeting'});
+      }
+    }catch(_){}
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/^mailto:/i.test(h)){ev('email_click',{link_url:h});}
+    else if(/legendary-retreats\.com/i.test(h)){
+      var c=(h.match(/utm_campaign=([^&#]+)/)||[])[1]||'none';
+      ev('exec_retreat_click',{link_url:h.split('?')[0],placement:c,link_text:(a.textContent||'').trim().slice(0,60)});
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
