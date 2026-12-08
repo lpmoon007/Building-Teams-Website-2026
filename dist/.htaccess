@@ -74,6 +74,8 @@ RewriteRule ^activities/holiday-team-building/?(index\.html)?$ /operation-you-ma
 
 # ----- 404s found 2026-10-26 (GSC, Otterly AI citations): guessed/typo URLs -> real pages -----
 RewriteRule ^best-charity-team-building-companies/?$ /resources/best-charity-team-building-companies/ [R=301,NC,L]
+# 2026-12-07: Bing discovered /resources/best-corporate-team-building-companies/ (4xx); real page is at the root
+RewriteRule ^resources/best-corporate-team-building-companies/?$ /best-corporate-team-building-companies/ [R=301,NC,L]
 RewriteRule ^conference/?$ /conference-team-building/ [R=301,NC,L]
 RewriteRule ^resources/tuckmans-stages-of-group-development/?$ /resources/tuckmans-stages-of-team-development/ [R=301,NC,L]
 RewriteRule ^state-of-team_building/?$ /state-of-team-building/ [R=301,NC,L]
