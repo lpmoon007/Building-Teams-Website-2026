@@ -18,11 +18,13 @@
     exec:    { k: 'Free self-assessment', t: 'Leadership Team Health Check', p: 'Where does your leadership team really stand? A 5-minute read.', href: '/executive-team-building/#get-the-kit' },
     prog:    { k: 'Free download', t: 'The 30-Day Make-It-Stick Plan', p: 'Turn one team event into lasting change.', href: '/programs/#get-the-kit' },
     retreat: { k: 'Free download', t: 'The Complete Corporate Retreat Kit', p: 'Everything you need to run a leadership offsite.', href: '/resources/corporate-retreat-ideas/#get-the-kit' },
-    event:   { k: 'Free download', t: 'The Event Planning Kit', p: 'Get your team event approved and off the ground.', href: '/corporate-team-building-events/#get-the-kit' }
+    event:   { k: 'Free download', t: 'The Event Planning Kit', p: 'Get your team event approved and off the ground.', href: '/corporate-team-building-events/#get-the-kit' },
+    fac:     { k: 'Free download', t: "The Facilitator's Kit", p: 'Our 77-page facilitator manual plus 3 quick guides, free.', href: '/resources/facilitator-kit/#get-the-kit' }
   };
   var kit = /execut|team-lfs|leadership|coaching/.test(path) ? KITS.exec
           : /program|measur|make-it-stick|tuckman/.test(path) ? KITS.prog
           : /retreat|offsite/.test(path) ? KITS.retreat
+          : /facilitat|icebreak|activit|game|quote|question|marshmallow|egg-drop|two-truths|problem-solving|morale|team-building-ideas/.test(path) ? KITS.fac
           : KITS.event;
 
   var shown = false;
