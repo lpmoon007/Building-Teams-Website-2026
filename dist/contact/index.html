@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- build: 8a5eb47b 2026-12-14T21:36:53.415Z -->
+<!-- build: 2c9a62e 2026-12-17T18:35:13.139Z -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQTYTZ0E5S"></script>
 <script>
@@ -51,7 +51,20 @@
   @media(max-width:520px){.frow{grid-template-columns:1fr}}
   .formcard .btn{width:100%;justify-content:center;margin-top:6px;font-size:15px;padding:16px}
   .form-note{font-size:12.5px;color:var(--slate-2);margin-top:14px;text-align:center}
-  .hs-form-frame{min-height:150px;display:block}
+  .bt-choice{border:0;padding:0;margin:0 0 18px}
+  .bt-choice legend{font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink);margin-bottom:9px;padding:0}
+  .bt-opt{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;cursor:pointer;background:var(--mist);transition:.15s}
+  .bt-opt:has(input:checked){border-color:var(--brand-2);background:#fff}
+  .bt-opt input{margin-top:4px;accent-color:var(--brand-2)}
+  .bt-opt b{display:block;font-family:var(--display);font-size:15px;color:var(--ink)}
+  .bt-opt small{display:block;font-size:13px;color:var(--slate);margin-top:2px;line-height:1.4}
+  .bt-prop{border-left:3px solid var(--brand-2);padding-left:14px;margin:4px 0 16px}
+  .bt-prop-note{font-size:13px;color:var(--slate);margin:0 0 12px}
+  .bt-opt-tag{font-weight:400;color:var(--slate-2);font-size:12px}
+  .bt-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .bt-err{color:#b42318;font-size:14px;margin:0 0 12px;line-height:1.45}
+  .bt-err a{color:#b42318;font-weight:600}
+  .field input.bt-bad,.field select.bt-bad{border-color:#b42318}
   .thanks{display:none;text-align:center;padding:30px 10px}
   .thanks .ic{width:62px;height:62px;border-radius:50%;background:color-mix(in oklch,var(--good) 16%,#fff);color:var(--good);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px}
   .thanks h2{font-family:var(--display);font-weight:700;font-size:26px;margin-bottom:8px}
@@ -206,7 +219,44 @@
       <div id="formInner">
         <h2>Send us a few details</h2>
         <p class="sub">The more you share, the sharper our first proposal. A real person replies the same business day &mdash; no obligation, no hard sell.</p>
-        <div class="hs-form-frame" data-region="na2" data-form-id="52624310-215e-45ef-a78c-ea44a2c9063c" data-portal-id="20276071"><noscript><div style="border:1.5px solid var(--line);border-radius:10px;padding:18px 16px;font-size:14.5px;color:var(--slate);line-height:1.55">This quick form needs JavaScript to load. To reach us right now: call <a href="tel:800-513-8759" style="color:var(--brand-2);font-weight:600">800-513-8759</a> or <a href="#book" style="color:var(--brand-2);font-weight:600">book a call</a>. A real person replies the same business day.</div></noscript></div>
+        <form id="btForm" class="bt-form" novalidate>
+          <fieldset class="bt-choice" aria-label="How would you like to start?">
+            <legend>How would you like to start?</legend>
+            <label class="bt-opt"><input type="radio" name="request_type" value="Talk first" checked><span><b>Talk first</b><small>Reach out and we&rsquo;ll set up a call. Just your contact details.</small></span></label>
+            <label class="bt-opt"><input type="radio" name="request_type" value="Proposal request"><span><b>Send me a proposal</b><small>Add your group size, date and city and we&rsquo;ll scope it to your event.</small></span></label>
+          </fieldset>
+          <div class="frow">
+            <div class="field"><label for="bt-first">First name <span class="req">*</span></label><input id="bt-first" name="firstname" type="text" autocomplete="given-name" required></div>
+            <div class="field"><label for="bt-last">Last name <span class="req">*</span></label><input id="bt-last" name="lastname" type="text" autocomplete="family-name" required></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="bt-email">Email <span class="req">*</span></label><input id="bt-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="bt-phone">Phone</label><input id="bt-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div id="bt-prop" class="bt-prop" hidden>
+            <p class="bt-prop-note">To scope a proposal we need these four details.</p>
+            <div class="frow">
+              <div class="field"><label for="bt-size">Number of attendees <span class="req">*</span></label>
+                <select id="bt-size" name="event_attendee_count"><option value="">Select group size</option><option>Under 25</option><option>25-49</option><option>50-99</option><option>100-249</option><option>250+</option></select></div>
+              <div class="field"><label for="bt-date">Event date or month <span class="req">*</span></label><input id="bt-date" name="event_date_or_month" type="text" placeholder="Example: March 2027 or 3/14/2027"></div>
+            </div>
+            <div class="frow">
+              <div class="field"><label for="bt-city">City or venue <span class="req">*</span></label><input id="bt-city" name="event_city" type="text" placeholder="Example: Denver, or a hotel name"></div>
+              <div class="field"><label for="bt-budget">Budget range <span class="bt-opt-tag">optional</span></label>
+                <select id="bt-budget" name="event_budget_range"><option value="">Select a range</option><option>Under $5K</option><option>$5-10K</option><option>$10-25K</option><option>$25K+</option><option>Not sure</option></select></div>
+            </div>
+          </div>
+          <div class="field"><label for="bt-msg">Tell us about your event</label><textarea id="bt-msg" name="tell_us_about_your_event"></textarea></div>
+          <div class="bt-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+          <p id="bt-err" class="bt-err" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary" id="bt-submit">Send</button>
+          <noscript><div style="border:1.5px solid var(--line);border-radius:10px;padding:18px 16px;font-size:14.5px;color:var(--slate);line-height:1.55;margin-top:12px">This quick form needs JavaScript. To reach us right now: call <a href="tel:800-513-8759" style="color:var(--brand-2);font-weight:600">800-513-8759</a> or <a href="#book" style="color:var(--brand-2);font-weight:600">book a call</a>. A real person replies the same business day.</div></noscript>
+        </form>
+        <div id="bt-thanks" class="thanks" role="status" aria-live="polite">
+          <div class="ic">&#10003;</div>
+          <h2 id="bt-thanks-h">Thanks, we got it.</h2>
+          <p id="bt-thanks-p">A real person will reply the same business day.</p>
+        </div>
         <p class="form-consent">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>. We&rsquo;ll only use your details to reply &mdash; no spam.</p>
         <p class="form-note">Prefer to talk now? Call <a href="tel:800-513-8759" style="color:var(--brand-2);font-weight:600">800-513-8759</a> or book a time on the right.</p>
       </div>
@@ -321,7 +371,56 @@
   </div>
 </footer>
 
-<script src="https://js-na2.hsforms.net/forms/embed/20276071.js" defer></script>
+<script>
+(function(){
+  var PORTAL='20276071',FORM='52624310-215e-45ef-a78c-ea44a2c9063c';
+  var f=document.getElementById('btForm');if(!f)return;
+  var prop=document.getElementById('bt-prop'),err=document.getElementById('bt-err'),btn=document.getElementById('bt-submit');
+  var need=['bt-size','bt-date','bt-city'];
+  var t0=Date.now();
+  function isProp(){return f.request_type.value==='Proposal request';}
+  function sync(){var on=isProp();prop.hidden=!on;}
+  f.addEventListener('change',function(e){if(e.target.name==='request_type')sync();});
+  sync();
+  function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+  function gaClient(){var c=cookie('_ga');var p=c.split('.');return p.length>=4?p[2]+'.'+p[3]:'';}
+  function fail(msg){err.innerHTML=msg;err.hidden=false;}
+  var FALLBACK=' Please try again, or call <a href="tel:800-513-8759">800-513-8759</a>.';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    var bad=[];[].forEach.call(f.querySelectorAll('.bt-bad'),function(x){x.classList.remove('bt-bad');});
+    var req=['bt-first','bt-last','bt-email'].concat(isProp()?need:[]);
+    req.forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){el.classList.add('bt-bad');bad.push(el);}});
+    var em=document.getElementById('bt-email');
+    if(em.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.classList.add('bt-bad');if(bad.indexOf(em)<0)bad.push(em);}
+    if(bad.length){fail(isProp()?'Please complete the highlighted fields. A proposal needs group size, date and city.':'Please complete the highlighted fields.');bad[0].focus();return;}
+    if(f.company_website.value||Date.now()-t0<2500){done();return;} // bot trap: pretend success
+    var names=['firstname','lastname','email','phone','tell_us_about_your_event'];
+    if(isProp())names=names.concat(['event_attendee_count','event_date_or_month','event_city','event_budget_range']);
+    var fields=[];
+    names.forEach(function(n){var v=(f.elements[n]&&f.elements[n].value||'').trim();if(v)fields.push({name:n,value:v});});
+    fields.push({name:'contact_form_request_type',value:f.request_type.value});
+    var g=gaClient();if(g)fields.push({name:'ga_client_id',value:g});
+    var body={submittedAt:Date.now(),fields:fields,context:{pageUri:location.href,pageName:document.title}};
+    var h=cookie('hubspotutk');if(h)body.context.hutk=h;
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+PORTAL+'/'+FORM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(function(){return {};});})
+    .then(function(){
+      try{if(typeof gtag==='function')gtag('event','generate_lead',{form_id:FORM,lead_type:'form',request_type:f.request_type.value,page_path:location.pathname});}catch(_){}
+      done();
+    })
+    .catch(function(){btn.disabled=false;btn.textContent='Send';fail('Something went wrong sending your details.'+FALLBACK);});
+  });
+  function done(){
+    var p=isProp();
+    document.getElementById('bt-thanks-h').textContent=p?'Thanks, proposal request received.':'Thanks, we got it.';
+    document.getElementById('bt-thanks-p').textContent=p?'We will review your details and reply the same business day. For larger groups we will usually start with a short call so the proposal fits.':'A real person will reply the same business day.';
+    f.style.display='none';document.getElementById('bt-thanks').style.display='block';
+    var c=document.querySelector('.form-consent');if(c)c.style.display='none';
+  }
+})();
+</script>
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),m=document.querySelector(".nav-links");if(t&&m){t.addEventListener("click",function(){var o=m.classList.toggle("open");t.setAttribute("aria-expanded",o);});}})();</script>
 <!-- Conversion event tracking (call + proposal + phone + form submit) -->
