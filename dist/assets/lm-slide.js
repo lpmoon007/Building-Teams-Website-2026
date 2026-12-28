@@ -1,5 +1,6 @@
 /* Scroll-triggered lead-magnet slide-in.
-   Shows a topic-matched kit offer once a visitor scrolls ~55% down a page.
+   Shows a topic-matched kit offer once a visitor scrolls ~35% down a page
+   (set to match observed median scroll depth, so most engaged visitors see it).
    Self-suppresses on pages that already have an inline #get-the-kit form,
    on Contact and the State of Team Building report, and for 30 days after
    a visitor dismisses or clicks it. */
@@ -67,10 +68,10 @@
   function onScroll() {
     var st = window.pageYOffset || document.documentElement.scrollTop;
     var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (h > 0 && (st / h) > 0.55) { build(); window.removeEventListener('scroll', onScroll); }
+    if (h > 0 && (st / h) > 0.35) { build(); window.removeEventListener('scroll', onScroll); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  // Short pages that never reach 55% scroll: show after a delay.
+  // Short pages that never reach 35% scroll: show after a delay.
   setTimeout(function () {
     if (!shown && document.documentElement.scrollHeight <= window.innerHeight * 1.3) build();
   }, 30000);
