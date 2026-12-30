@@ -385,6 +385,19 @@
   function gaClient(){var c=cookie('_ga');var p=c.split('.');return p.length>=4?p[2]+'.'+p[3]:'';}
   function fail(msg){err.innerHTML=msg;err.hidden=false;}
   var FALLBACK=' Please try again, or call <a href="tel:800-513-8759">800-513-8759</a>.';
+  // Owner SMS alert: after HubSpot accepts the submission, post the lead to a
+  // Twilio Function that texts the owner. Fire-and-forget; never changes what
+  // the visitor sees. The key only gates casual abuse (it is public by nature).
+  var SMS_URL='https://form-alert-2683.twil.io/form-alert',SMS_KEY='cb0ec84bb7ffee95e6ba392754748501258bb61582bcdcec';
+  function smsAlert(){
+    var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim();};
+    var p=new URLSearchParams();p.append('secret',SMS_KEY);
+    p.append('firstname',v('firstname'));p.append('lastname',v('lastname'));p.append('email',v('email'));p.append('phone',v('phone'));
+    p.append('request_type',f.request_type.value);
+    if(isProp()){p.append('headcount',v('event_attendee_count'));p.append('date',v('event_date_or_month'));p.append('location',v('event_city'));p.append('budget',v('event_budget_range'));}
+    p.append('message',v('tell_us_about_your_event'));
+    fetch(SMS_URL,{method:'POST',body:p,keepalive:true,mode:'no-cors'}).catch(function(){});
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();err.hidden=true;
     var bad=[];[].forEach.call(f.querySelectorAll('.bt-bad'),function(x){x.classList.remove('bt-bad');});
@@ -407,6 +420,7 @@
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(function(){return {};});})
     .then(function(){
       try{if(typeof gtag==='function')gtag('event','generate_lead',{form_id:FORM,lead_type:'form',request_type:f.request_type.value,page_path:location.pathname});}catch(_){}
+      try{smsAlert();}catch(_){}
       done();
     })
     .catch(function(){btn.disabled=false;btn.textContent='Send';fail('Something went wrong sending your details.'+FALLBACK);});
